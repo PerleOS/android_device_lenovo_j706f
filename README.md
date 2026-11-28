@@ -23,7 +23,7 @@ Apache-2.0, see `LICENSE`.
 
 ## Kernel
 
-The kernel is built from source: [`android_kernel_lenovo_sm6150`](https://github.com/PerleOS/android_kernel_lenovo_sm6150) at `kernel/lenovo/sm6150` (listed in `local_manifests`), with `vendor/pearl_row_wifi-perf_defconfig`. It is built like the stock kernel (clang, GNU binutils 2.27), and `vendor` carries the modules built with it. `boot.img` holds the kernel, the `sdmmagpie` and `sdmmagpiep` base DTBs (equal to the stock ones) and the LineageOS ramdisk with the stock first-stage fstab as `fstab.default`. The stock `dtbo` partition is kept; `recovery.img` embeds the stock DTBO.
+The kernel is built from source: [`android_kernel_lenovo_sm6150`](https://github.com/PerleOS/android_kernel_lenovo_sm6150) at `kernel/lenovo/sm6150` (listed in `local_manifests`), with `vendor/pearl_row_wifi-perf_defconfig`. It is built with the default LineageOS kernel toolchain (the prebuilt AOSP clang with LLVM's assembler and linker), and `vendor` carries the modules built with it. `boot.img` holds the kernel, the `sdmmagpie` and `sdmmagpiep` base DTBs (equal to the stock ones) and the LineageOS ramdisk with the stock first-stage fstab as `fstab.default`. The stock `dtbo` partition is kept; `recovery.img` embeds the stock DTBO.
 
 `boot.img` keeps the stock OS version and patch level (11.0.0, 2021-12): Keymaster only moves the patch level forward, so a later date would make a return to the stock boot image lose the keys bound to it.
 
